@@ -61,3 +61,37 @@ Queue status: pilot; no item is marked `HUMAN_UNDERSTOOD` or `APPLIED`.
 - 候选池变化：新增 OE-007–OE-009；未修改既有条目状态，未创建知识卡，未标记 `HUMAN_UNDERSTOOD` 或 `APPLIED`。
 
 
+
+## Watch 2026-12-02｜补交已发现候选
+
+本轮定向检查 OpenAI / Anthropic 工程索引与开发者 release notes；未发现值得替换主推荐的新文章。以下两条首次发现于 2026-11-27，今天重新核验并首次登记；NEWLY_PUBLISHED 指近期发表，不表示本周发表。OE-012–025 沿用其他分支/历史运行已占用编号，不复用。原分支未提交内容不在本 PR 中。
+
+| ID | Publisher | Verified title | Official URL | Published / version | Axes | Verification / last checked | AI priority | Status | Increment / reading boundary |
+|---|---|---|---|---|---|---|---|---|---|
+| OE-026 | OpenAI | *Inside the Codex sandbox* | <https://openai.com/index/inside-the-codex-sandbox/> | 2026-11-18；未显示独立更新日期/版本 | Harness / Runtime; Security | 2026-12-02：官方标题、作者 Michael Bolin、日期及机制段落核验 | P1 | AI_ANALYZED | NEWLY_PUBLISHED；补交 11-27 候选。相对 OE-007 增加命令进程树、权限配置与 stdio MCP 启动边界。30–40 分钟，能画出策略至执行路径即可停止。candidate：T-002 / RP-002-02、RP-006 |
+| OE-027 | Anthropic | *Migrating our Messages API to Rust* | <https://www.anthropic.com/research/migrating-api-to-rust> | 2026-11-25；未显示独立更新日期/版本 | Evaluation; Agent / Workflow | 2026-12-02：Engineering 索引及官方正文、日期核验 | P2 | AI_ANALYZED | NEWLY_PUBLISHED；补交 11-27 候选。增量为生成与验证相互独立、非确定模型的生产对照；15–20 分钟短读，不推导普遍重写建议 |
+
+### 本周最值得学习的问题
+
+AI_EXPLANATION：执行权限怎样落实到进程边界，为什么仍不能替代业务授权？
+
+### 主推荐 OE-026：轻量 A–F
+
+- Part A / SOURCE_CLAIM：作者解决在既有开发环境中约束命令的问题，选择操作系统隔离以保留本机工具兼容性，并强调纵深防御。文章未证明企业业务授权完整性。
+- Part B / SOURCE_MECHANISM：模型工具调用经 harness 配置权限后启动受限进程，子进程继承约束；受限网络经代理执行域名规则。文中 stdio MCP 启动默认不自动沙箱化，可显式包装。可写文件若后来被外部编辑器执行，仍可能造成延迟影响。
+- Part B / AI_EXPLANATION：需要区分策略决策、操作系统强制执行和外部消费者；模型能力不能取代其中任何一个边界。
+- Part C / RESEARCH_INFERENCE：变量包括读写范围、进程覆盖、网络出口、配置维护、权限日志和外部触发。结构性候选是可强制执行的资源约束；具体后端与配置语法可能变化。容器/VM、只读工具 API 是替代方案，需比较兼容性、维护与观测成本。
+- Part D / RESEARCH_INFERENCE：Harness 选择执行策略，Runtime 执行资源限制，领域 API / Governance 判断业务授权；这只是职责映射，不要求新增独立架构层。
+- Part E / AI_EXPLANATION：掌握策略与执行、进程继承与 MCP 启动、即时拒绝与延迟影响三个概念。前置知识：进程、文件权限、代理、工具调用。自测：①禁网为何仍不能消除 formatter 延迟执行风险？②stdio MCP 是否自然继承 shell 约束？③允许访问订单域名是否等于允许退款？读后应能自行画出执行流并解释授权缺口。
+- HUMAN_TAKEAWAY：待研究者回答；未形成、未确认，不推进人类学习状态。
+- Part F / RESEARCH_INFERENCE，candidate only：关联 T-002 / RP-002-02、RP-006，收窄“工具 schema 或沙箱足以提供受治理能力”的候选理解。验证问题：相同模型下，shell 与显式/未显式包装的 MCP 能否保持一致资源边界？公开验证可用合成文件/网络任务检查继承、外部触发，再独立测试领域授权与幂等；不写 Evidence。
+
+### 可选资料、排除与候选池
+
+OE-027 / SOURCE_MECHANISM：复用一次模型执行的输出给新实现，逐阶段比较以避开模型随机性；AI_EXPLANATION：适合学习迁移验证独立性，不能把行为一致等同业务正确。
+
+暂不推荐：已登记资料内容重复；12-01 Claude Managed Agents Bedrock 上线及 11-30 analytics/model lifecycle 更新主要属于产品可用性/运维信息，本轮未取得更强机制增量，不单独入池。没有因前置知识不足而排除的已核验高价值候选。本轮并非全站版本差分。
+
+评分 1–5（Learning Cost 越高越费时）：OE-026 Relevance 5 / Mechanism Depth 5 / Architecture Value 5 / Novelty 4 / Cost 3；OE-027 为 4 / 5 / 4 / 4 / 3。Novelty 相对已入库材料，不表示相对上轮发现。
+
+候选池：补交 2 条 NEWLY_PUBLISHED，新增发现 0；FOUNDATIONAL 0，已证实 UPDATED 0。既有 NEEDS_REVIEW 不变。下一步先读 OE-026 并回答三个自测，再决定是否短读 OE-027。无知识卡、正式研究状态或 Runner 修改。
