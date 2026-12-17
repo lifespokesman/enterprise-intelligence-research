@@ -52,6 +52,7 @@ related_hypotheses:
 - 简单、低风险、单系统、可逆 CRUD 可以继续由 Domain API / Command + Tool Schema 承担。
 - **2026-10-20 Working View（未验证）**：应用/API 可由 AI 快速生成不等于可进入组织正式运行；最小可信接入还须实现 IAM/Delegation、Workflow、待办/通知、Deep Link、业务状态对账、幂等和可测试的集成契约。此问题不等同于新增 Action Runtime，已有领域平台可能已充分。
 - **2026-10-14 Working View（未验证）**：Agent 多样化可能带来 Context / Semantic / Capability / Governance 多维重复；共享 Action 的价值是跨调用者统一**业务变更语义、授权与执行结果**，而不是把 MCP/API 换名。Governance 横贯多个层面；不预设 Silo 必然分阶段迁移。
+- **2026-12-17 Working View（未验证）**：当 Agent 成为既有业务软件的操作者之一，先按 Business World Representation、Business Execution、Agent Accessibility、Human-Agent Collaboration 诊断能力缺口；已有 Domain API / Command / Workflow / SoR 优先复用，Agent 接入、人机工作空间与业务应用扩展按缺口选择。该视角不改变 Business Action 的权威边界，也不预设独立 AI 应用或 Action Runtime。
 
 ---
 
@@ -86,6 +87,7 @@ related_hypotheses:
 - **2026-10-20**：补充 AI 生成应用的身份/委托、流程、待办、通知、深链、状态对账与故障恢复的**标准应用集成契约**假设；先复用 IAM/BPM/SoR/应用服务，按成本与正确性验证，**不新建平台层**。见 [RP-002-02 §21](../../research/problems/RP-002-02-business-action-layer.md) 与 [CP-20261020-001](../checkpoints/2026-10/CP-20261020-001-application-semantic-task-path-selection.md)。
 
 - **2026-10-14**：将“AI 智能烟囱”路由到现有 RP-002-02（H-RP002-06 refinement）；区分 Context / Semantic / Action / Governance 并列诊断维度、广义 Capability 与状态变更 Action，以及能力关系图和实际调用循环；见 [CP-20261014-001](../checkpoints/2026-10/CP-20261014-001-ai-intelligence-silo-action-reuse.md)。
+- **2026-12-17**：关联 RP-006 §15，补充既有业务应用在 Agent 时代的四维能力缺口诊断与四种最小充分建设路径；保留传统 Workflow / 嵌入式 AI / 复用既有 API 的反例，不改变 Runner Frontier。见 [CP-20261217-001](../checkpoints/2026-12/CP-20261217-001-agent-oriented-enterprise-application-evolution.md)。
 
 - 2026-09-18 ～ 2026-09-20：研究从“Business Action Layer 是否需要存在”收敛到“治理边界是否需要显式契约”，并形成 ST-RP002-01。
 - 当前 Research Runner v0.4 正围绕该 Topic 的工程验证试运行。
@@ -95,6 +97,8 @@ related_hypotheses:
 # Next
 
 > 寻找可运行公开实现或小型可审计仓库，加入并发、重复提交、权限撤销和部分失败注入，对比通用 API + Policy 与显式 Governed Capability Contract。
+
+同时，在 RP-006 §15 的同任务对照中记录业务动作的正式状态、授权、验收和审计是否被既有 Domain API / Workflow / SoR 充分承载，避免把 Agent 接入或工作空间误当成新的 Business Action 权威。
 
 ---
 
