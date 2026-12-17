@@ -752,3 +752,78 @@ Observable Outcome & Feedback → Reconsider Task and Capability
 **证据状态**：以上均是 Working Hypothesis / Test Design；尚无本轮新增 Source Fact 或生产验证结果，不创建 Evidence Card，不进入 `JUDGMENTS.md` / `PRINCIPLES.md`。本轮不重复 §13 的 A/B/C 三路线实验；下一步优先给既有双任务对照加上“角色划分 × 运行需求 × IT 资源映射”记录列，外加一个纯基础设施迁移负例。若结果表明传统设施已足够或模型映射增加成本，应主动收缩本假设。
 
 **归属决定**：本节仅作为 RP-006 下的跨域需求推导视角；RP-002-04 持有 Ontology → Task Context 问题，RP-002-02 持有受治理 Action，RP-004 持有 Authority/Accountability，RP-006 持有 Task → Runtime/Infrastructure Pattern。未证明出现现有问题域无法容纳的新长期 Problem，不新增 RP-007 / 独立 Topic / 平台层。
+
+---
+
+## 15. 2026-12-17｜Agent-Oriented Enterprise Application Evolution（Cognitive Reframing → Working Hypothesis）
+
+### 15.1 本轮真正新增的认知增量
+
+§12–§14 已经把 Business Task、业务结果、执行主体和运行要求作为需求侧入口，但仍缺少一个更直接的**既有业务应用演化判定框架**：当 Agent 成为企业软件的主要操作者之一时，企业不应先问“要不要新建 AI 应用 / Agent 平台”，而应先判断既有应用在业务世界表达、业务执行、Agent 可访问性和人机协同上的缺口。
+
+本轮的工作命题是：
+
+> **企业 AI 原生应用的建设边界，应由业务结果、岗位任务和责任约束倒推；已有业务能力优先复用，Agent 接入按需适配，人机协同按需补齐，只有业务能力本身缺失时才扩展或重构业务应用。**
+
+这不是“Application 与 Agent 二选一”，也不是把 AI 工作空间、语义层或 Harness 预设为新平台。Agent 可以是既有应用中的执行角色、被 Workflow 调度的运行时、短时模型调用，或一个需要持久运行的受控执行主体；应用也可以同时承担 SoR、Domain Service、Workflow、Capability Provider 或交互入口。
+
+### 15.2 四个评估维度与权威边界
+
+| 评估维度 | 需要确认的能力 | 主要权威 / 关联研究 | 缺口信号 |
+|---|---|---|---|
+| **Business World Representation** | 业务事实、对象、关系、状态、规则、来源和新鲜度能否被正确表达与核验 | SoR / Domain Model；RP-002-04 | 对象、状态或规则缺失；事实不可追溯或无法判断是否仍有效 |
+| **Business Execution** | 业务动作、事务、流程、审批、幂等、补偿和正式状态变更能否可靠执行 | Domain Service / Command / Workflow；RP-002-02 | 只能生成建议或调用接口，不能形成受约束的正式业务变化 |
+| **Agent Accessibility** | Agent 能否安全发现、理解、授权调用和取得执行结果；是否有语义描述、Context、Schema、Identity 与 Audit | API / Tool / MCP / Policy / Provenance；RP-002-02、RP-002-04、RP-004 | 能力存在但不可发现、语义不清、权限无法收敛或结果不可追溯 |
+| **Human-Agent Collaboration** | 任务委托、过程可见、人工干预、判断、确认、验收、升级和责任归属能否成立 | Human / Business Owner / Workflow / Accountability；RP-004、RP-006 | Agent 运行完成与业务验收脱节；人工无法接管、核验或承担明确责任 |
+
+四个维度是诊断工具，不是四个必须独立部署的系统。Harness 可装配 Context、组织执行循环并提供控制钩子，但正式事实、授权约束、业务承诺和最终责任仍应由适格的 SoR、Policy / Authority、Workflow / Durable Execution 及人 / 组织承载。
+
+### 15.3 从能力缺口选择最小充分建设路径
+
+| 路径 | 适用条件 | 首先验证的建设动作 | 必须保留的边界 |
+|---|---|---|---|
+| **Existing Application Reuse** | 四个维度均已有充分能力，Agent 只需在既有业务边界内完成信息获取、判断或受限调用 | 复用既有 UI、Domain API、Command、Workflow、SoR 和 IAM；比较 Agent 直接调用与人工操作的业务验收差异 | Agent Run 完成不等于业务结果完成；正式状态与授权不迁入模型记忆 |
+| **Agent Access Adaptation** | 业务事实、规则和执行能力完整，主要缺口是 Agent 无法安全发现、理解或调用 | 增加 API / MCP / Tool Schema、语义描述、Task Context、委托权限、审计、幂等和结果回传 | 接入适配不改变业务动作的正式定义、事务边界或责任归属 |
+| **AI Native Workspace** | 业务能力充分，但任务委托、过程监督、人工判断、确认、验收或交接体验不足 | 在原应用内嵌或旁路增加任务视图、执行轨迹、核验卡片、人工接管、审批和结果确认 | 工作空间可独立于 Agent Runtime；不复制 SoR、审批状态或第二套业务事实 |
+| **Business Application Extension / Reconstruction** | 既有系统缺少必要业务对象、事实、规则、正式状态或执行能力，无法仅靠 Agent 接入解决 | 扩展或重构 Domain Model、SoR、Domain Service、Workflow、Policy 和业务接口，再选择合适的 Agent 入口 | 先补业务权威与责任锚点；AI 工作空间或 Harness 不能替代缺失的业务能力 |
+
+四种路径可以组合，也可以嵌入既有产品。路径选择应由 `Business Outcome → Acceptance / Responsibility → Task / Decision / Action → Capability Gap → Existing Capability Reuse → Runtime / Interaction Pattern` 推导，而不是按“是否使用 Agent”或“是否使用自然语言”分类。
+
+### 15.4 H-A～H-C｜本轮工作假设（不新增 Hypothesis ID）
+
+- **H-A｜Existing Business Capability Reuse**：若已有系统提供完整、可信、可安全调用的业务事实、规则、状态与执行能力，应先验证 Agent 复用；仅缺 Agent 接入时，优先做 API、MCP、语义、Context、权限与审计适配。**替代解释**：接口耦合、稳定性、安全或长期维护成本可能使局部重构更合理。
+- **H-B｜Human-Agent Collaboration Gap**：若业务能力充分但缺少任务委托、执行可见性、人工干预、结果核验或责任确认，可增加 AI 原生工作空间；它可以嵌入原应用，不自动成为独立平台。**替代解释**：嵌入式 AI、统一待办、表单或 Workflow 局部改造已经足够，另建工作空间会重复状态并增加核验负担。
+- **H-C｜Business Capability Gap**：若业务对象、事实、规则、正式状态或执行能力缺失，单纯增加 Agent 或工作空间不能解决问题，应扩展或重构业务应用，并明确 SoR、权威状态和责任归属。**替代解释**：缺口可能只是数据接入、接口或治理配置问题，先补最小契约即可，无须重建领域应用。
+
+以上是假设与选型框架，不进入 `JUDGMENTS.md` / `PRINCIPLES.md`，也不替换 H-RP006-04 / H-RP006-05。它们把既有的 Task-driven Runtime 分析进一步连接到“业务应用复用与演化”问题，但不创建新的 Problem Family、平台层或统一产品形态。
+
+### 15.5 最小反证与验证设计（本轮只登记，不制造 Evidence）
+
+对同一业务任务固定业务结果、验收口径、数据快照、权限规则、模型预算和运行环境，至少比较：
+
+1. 直接复用既有应用能力；
+2. 复用能力并增加 Agent 接入适配；
+3. 增加嵌入式或旁路 AI 工作空间；
+4. 扩展 / 重构业务应用能力后再接入 Agent。
+
+记录四个维度的能力缺口，以及以下结果：业务完成率、人工操作时间、核验成本、错误与重复副作用、权限合规、状态一致性、人工接管 / 恢复、建设成本和长期维护成本。对低风险确定性工作加入传统软件 / Workflow 基线；对高风险任务单独记录业务验收、责任确认与审计完整性。
+
+需要保留的反例包括：
+
+- 既有应用嵌入式 AI 或局部交互改造已满足协同需求；
+- 高频、规则稳定的工作由传统软件或 Workflow 更可靠、更便宜；
+- 业务能力完整但耦合、接口不稳定或安全维护成本过高，重构反而更合理；
+- AI 工作空间复制状态、增加核验和治理负担；
+- Agent 成功执行，但正式业务结果尚未被验收。
+
+本轮不把合成验证写成 Enterprise Outcome，不把路径比较升级为公开 Evidence，不改变 Human Frontier、Research Runner 或当前问题身份。后续只有在同任务、同验收、同约束的对照中观察到可重复的净收益，才进一步收敛路径选择条件。
+
+### 15.6 归属与下一步
+
+- **RP-006**：持有 Business Outcome / Task → Execution Organization / Runtime Pattern，以及既有业务应用的复用、适配、工作空间与重构边界。
+- **RP-002-02**：持有 Business Action、Domain API / Command / Workflow、受治理能力契约和正式业务执行边界。
+- **RP-002-04**：持有 Business World / Ontology → Task Context 的语义与上下文组装问题。
+- **RP-004**：持有 Authority、Delegation、Approval、Human Control 与 Accountability。
+- **Q3 / T-002**：记录 Agent 参与业务软件后的执行组织与受治理能力变化；不新增 Topic。
+
+下一步优先把既有 §13 双任务对照扩展为“能力缺口 × 路径 × 权威状态 × 协同负担”的记录表，并加入传统 Workflow / 嵌入式 AI 负例。验证完成前，不新增独立 Agent Application Platform、AI Workspace Platform、Action Runtime 或新的 Hypothesis ID。
