@@ -125,3 +125,83 @@ OE-027 / SOURCE_MECHANISM：复用一次模型执行的输出给新实现，逐�
 评分 1–5（Learning Cost 越高越费时）：OE-026 Relevance 5 / Mechanism Depth 5 / Architecture Value 5 / Novelty 4 / Cost 3；OE-027 为 4 / 5 / 4 / 4 / 3。Novelty 相对已入库材料，不表示相对上轮发现。
 
 候选池：补交 2 条 NEWLY_PUBLISHED，新增发现 0；FOUNDATIONAL 0，已证实 UPDATED 0。既有 NEEDS_REVIEW 不变。下一步先读 OE-026 并回答三个自测，再决定是否短读 OE-027。无知识卡、正式研究状态或 Runner 修改。
+
+## Latest watch (2026-12-18)
+
+本轮运行日为 2026-12-18。去重本地 OE-001–OE-028 及历史学习分支中的待交付条目，核验到 1 条高增量 UPDATED 资料和 1 条可选 NEWLY_PUBLISHED 资料；未发现新的 FOUNDATIONAL 资料。本轮不是全站文档差异扫描。
+
+| ID | Publisher | Verified title | Official URL | Published / updated / version | Axes | Source verification | AI priority | Status | Increment / reading boundary |
+|---|---|---|---|---|---|---|---|---|---|
+| OE-029 | Anthropic | OpenTelemetry tracing for the Claude API | <https://platform.claude.com/docs/en/manage-claude/opentelemetry> | 2026-10-14 beta；2026-12-16 OpenTelemetry export out of beta，扩展 Managed Agents、MCP、compaction 与 outcome spans | Evaluation / Security; Harness / Runtime; Agent / Workflow; Context | 2026-12-18：官方文档与 release notes 交叉核验 | P1 | AI_ANALYZED | UPDATED：把 SDK / API / Managed Agents / MCP span 关系、traceparent、Full content、采样、重复投递、compaction 与 outcome 纳入运行证据；精读 35–45 分钟。candidate：T-001 / RP-002-04、T-002 / RP-002-02、RP-006 |
+| OE-030 | Anthropic | Claude API restrictions in limited sandboxes | <https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls> | 2026-12-15 分阶段拒绝更多 limited-network sandbox 调用；迁移截止说明为 2026-12-14 | Harness / Runtime; Evaluation / Security; Tool Calling | 2026-12-18：官方文档、迁移页与 release notes 核验 | P2 | AI_ANALYZED | NEWLY_PUBLISHED：明确网络可达、组织 / 凭证归属与 API 接受是不同条件；短读 15–20 分钟。candidate：T-002 / RP-002-02、RP-006 |
+
+### 1. 本周最值得学习的问题
+
+AI_EXPLANATION：模型请求、工具调用、MCP 通信和上下文压缩跨越多个运行时后，什么才算可追踪的执行证据？如何保留链路、token、延迟和 outcome，同时控制完整提示、工具参数与结果的暴露？
+
+### 2. 唯一主推荐 OE-029：OpenTelemetry tracing for the Claude API
+
+Part A｜Source Understanding
+
+- SOURCE_CLAIM：Anthropic 将 tracing 用于追踪 Messages API 请求、工具使用和 Managed Agents session，以调试慢 / 失败请求、观察 token / latency，并从真实流量构建评测。
+- SOURCE_MECHANISM：应用 SDK 产生客户端 span；Claude API 产生 model request、server tool、Managed Agents turn 与 MCP connector span；W3C traceparent 可把 API span 接入应用 trace。12 月 16 日更新说明导出已退出 beta，并覆盖 MCP 请求 / 通知及 compaction / outcome evaluation。
+- SOURCE_CLAIM：span 交付为 best effort，采样可能不产生请求 span，重复投递可能发生；OTel 不是完整 usage ledger，Usage and Cost Analytics API 仍需独立使用。trace 也不证明业务动作正确或安全。
+
+Part B｜Mechanism Reconstruction
+
+- SOURCE_MECHANISM：root trace → SDK span → API model/tool span；MCP server 可从 params._meta.traceparent 继续建立子 span。Managed Agents 可按 gen_ai.conversation.id 聚合线程，或按 anthropic.session.id 聚合整个 session。
+- SOURCE_MECHANISM：Full content 将 system instructions、消息、tool arguments / results 写入 span；Metadata only 降低内容暴露。destination 由 Console / Admin API 配置并通过 OTLP/HTTP HTTPS 发送。
+- SOURCE_MECHANISM：token 不应把所有 span 简单相加；需按 model request、compaction、session outcome evaluation span 去重，并按 trace ID + span ID 处理重投递。
+- AI_EXPLANATION：trace 是可关联的运行观察记录，不是任务状态机、审计账本或业务 SoR。它能回答哪次调用发生及其时延，却不能单独证明退款入账、权限有效或业务结果正确。
+- 失败方式：采样缺 span、traceparent 未传播、重复 span 误算成本、Full content 外泄敏感数据、compaction 漏计，以及把 trace 完整性误当成执行正确性。
+
+Part C｜Architecture Variables
+
+- RESEARCH_INFERENCE：关键变量包括 trace root、跨进程传播、采样率、Metadata only / Full content、destination 租户与保留、OTLP endpoint 信任、MCP 可修改性、compaction / outcome 计数、retry / dedup 和 Usage API 对账。
+- SOURCE_MECHANISM：Full content 受 destination 配置及其 retention / access controls 约束；AI_EXPLANATION：可观测性本身增加数据边界和权限面。
+- 结构性候选是跨组件执行需要稳定关联 ID / context propagation，且观测证据要与业务事实、授权决定分开保存。具体 exporter、UI、span 字段可能变化。
+- 替代方案：应用审计事件、workflow checkpoint、原生 request logs、metadata-only 自建 collector，或只对高风险动作保存 selective Full content；原文未给出统一成本 / 安全比较。
+
+Part D｜企业架构候选映射
+
+- RESEARCH_INFERENCE：Harness 负责 correlation context、采样与内容模式；Runtime / API 负责模型与工具 span；MCP / Action 服务继续传播上下文；Governance 负责 destination、租户、保留、脱敏与管理员权限；SoR / Business Application 负责交易结果和业务审计。
+- 虚构案例：退款 tool span 显示 completed，但订单 SoR 仍为 pending。trace 支持定位调用链，不能把 span 完成写成退款完成，仍需核验业务状态、权限和幂等键。
+- 以上是 RESEARCH_INFERENCE，不是 Anthropic 宣称的企业分层。
+
+Part E｜Human Learning Packet
+
+- 三个核心概念：SDK / API / MCP span 的关联；Metadata only 与 Full content 的暴露权衡；best-effort、采样、重复投递和 compaction 为何使 trace 不能单独充当 usage ledger 或业务审计。
+- 前置知识：OpenTelemetry trace / span、W3C traceparent、OTLP/HTTP、token / latency 计数、MCP tool call 与业务 SoR。
+- 自测：①同一 Managed Agents session 跨多个 trace / thread 时，何时按 gen_ai.conversation.id 聚合，何时按 anthropic.session.id 聚合？②哪些提示、工具参数或结果应保持 metadata-only 或脱敏？③为何 sampled-off、retry duplication、compaction 会使 token 求和错误，如何对账？
+- HUMAN_TAKEAWAY：研究者读完应能画出应用 root trace → SDK → API model/tool → MCP server，指出一个可见但不具业务真实性的 span，并说明观测数据的访问 / 保留边界；尚未确认。
+
+Part F｜Candidate Research Bridge
+
+- RESEARCH_INFERENCE：候选关联 T-001 / RP-002-04、T-002 / RP-002-02、RP-006。资料可能支持 Context / Harness 可观测性需要跨应用、模型、工具与 MCP 的可关联证据，同时收窄 trace 完整即可代表业务可审计 / 可恢复。
+- 待验证问题：统一 trace context、MCP propagation、metadata/full-content 分级和 SoR 对账，是否比只记录模型请求日志更快定位失败并减少错误计费，同时控制敏感内容暴露？
+- 公开验证方向：合成 tool retry、MCP 子调用、compaction、sampled-off、重复 delivery 与业务写入超时；比较 metadata-only、selective full-content、全量 content 的定位时间、token 对账误差、敏感字段暴露量和业务结果误判率。只登记 candidate，不写 Evidence / Hypothesis。
+
+### 3. 可选参考资料
+
+- OE-030：短读 15–20 分钟。重点看 limited networking、allowed_hosts、组织 / 凭证与 API 侧拒绝的组合条件，以及把 API 调用移出 sandbox 的迁移路径；补充 OE-026 / OE-007 对网络可达与平台允许的边界。不要把 2026-12-14 截止日期当永久安全规则。
+- 本轮没有第二篇达到相同增量的官方资料，不为凑满两篇降低标准。
+
+### 4. 暂不推荐资料及排除原因
+
+- OE-029 的 beta 起始版本与既有条目有重叠，但 2026-12-16 退出 beta、MCP span、compaction / outcome coverage 构成实质更新，登记为同一主题的 UPDATED。
+- tracing cookbook 适合动手实验，但本轮优先记录开发者文档与 release-note 机制。
+- OpenAI 本轮可核验公告主要是产品 / 模型或 API 版本更新，未发现比 OE-029 更强的 Agent runtime / context / tool / evaluation 增量。
+- 没有把 limited sandbox 迁移说明外推为通用安全原则，也没有把 OTel 名称写成固定企业架构层。
+
+### 5. 候选池变化与筛选
+
+| Candidate | Relevance | Mechanism Depth | Architecture Value | Novelty | Learning Cost | Decision |
+|---|---:|---:|---:|---:|---:|---|
+| OE-029 | 5 | 5 | 5 | 5 | 3 | 唯一主推荐，35–45 分钟 |
+| OE-030 | 5 | 4 | 4 | 4 | 2 | 可选短读，15–20 分钟 |
+
+本轮新增 UPDATED 1 条、NEWLY_PUBLISHED 1 条，FOUNDATIONAL 0。没有创建知识卡，没有标记 HUMAN_UNDERSTOOD 或 APPLIED，没有修改正式研究状态。
+
+### 6. 下一步学习建议
+
+先回答 OE-029 的三个自测问题，区分 trace 关联、usage 对账和业务结果真实性；再短读 OE-030，比较 sandbox 网络可达性、凭证归属和 API 侧拒绝边界。若继续实验，先用 metadata-only 设计含 MCP 与 compaction 的合成 trace，再决定哪些高风险步骤需要 selective Full content。
