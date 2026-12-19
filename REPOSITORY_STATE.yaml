@@ -1,5 +1,5 @@
 version: "1.0"
-updated: "2026-09-23"
+updated: "2026-12-19"
 purpose: "Canonical machine-readable registry for repository operating state. It does not replace problem, topic, or runner content."
 
 authority:
@@ -55,6 +55,7 @@ protocol_versions:
   repository_state_schema: "1.0"
   context_continuity_protocol: "1.0"
   official_engineering_learning_protocol: "0.1"
+  research_source_system: "0.1"
 
 learning_streams:
   official_engineering:
@@ -65,3 +66,9 @@ learning_streams:
     notes_root: "learning/official-engineering/notes/"
     human_confirmation_required: true
     research_bridge: "candidate-only; no automatic Evidence / Hypothesis / Principle writes"
+
+source_system:
+  registry: "research/source-registry.yaml"
+  protocol: "ops/research-source-system.md"
+  status: "pilot"
+  scope: "cross-source discovery and selective observation; no new research plane"

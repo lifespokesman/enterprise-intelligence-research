@@ -1,6 +1,6 @@
 # CURRENT｜仓库当前上下文入口
 
-Updated: 2026-10-14
+Updated: 2026-12-19
 
 > 本文件只回答：**一个新的 AI 第一次进入仓库时，当前最值得知道的少数状态是什么？**
 >
@@ -95,6 +95,12 @@ Research Runner Heartbeat / Weekly Synthesis 仍需继续读取 `ops/research-ru
 ### 独立学习流｜Official Engineering Knowledge
 
 仓库另有一条独立的官方工程知识学习流，协议见 [`ops/official-engineering-learning.md`](../ops/official-engineering-learning.md)，候选队列见 [`learning/official-engineering/source-queue.md`](../learning/official-engineering/source-queue.md)。它只负责发现、筛选和支持人类理解 OpenAI / Anthropic 官方工程资料；`SELECTED`、`HUMAN_UNDERSTOOD`、`APPLIED` 和知识卡写入都需要研究者确认。它不修改 Research Runner、正式 Problem、Hypothesis、Evidence、JUDGMENTS 或 PRINCIPLES。
+
+### 信息源体系｜Research Source System v0.1
+
+仓库新增 [`research/source-registry.yaml`](../research/source-registry.yaml) 与 [`ops/research-source-system.md`](../ops/research-source-system.md)，用于把模型厂商、开源基金会 / 社区、算力基础设施、企业云和前沿工程社区纳入同一套**按问题选择、按观察面取证、按成熟度区分**的来源机制。它不建立新的研究主线，也不要求每次 Heartbeat 遍历全部来源；Research Runner 仍只推进一个 Evidence Gap。
+
+已用 Apache SkyWalking AI Sessionizer 做样本验证：该对象通过项目文档、设计页、数据格式、版本、PR / Issue 和工程博客被发现，并关联到 E1 / E4 / G4、RP-006 / RP-003 / RP-004 与 T-001 / T-003。验证记录见 [`research/source-validation/skywalking-ai-sessionizer.md`](../research/source-validation/skywalking-ai-sessionizer.md)。
 
 ---
 

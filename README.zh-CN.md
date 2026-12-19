@@ -159,6 +159,9 @@ Q1–Q5 是长期问题地图，但真正执行研究时，基本单位是一个
 ### 问题、理论与论文
 
 - [`research/RESEARCH_LOOP.md`](research/RESEARCH_LOOP.md)：问题驱动的七步研究闭环
+- [`research/source-registry.yaml`](research/source-registry.yaml)：按研究问题匹配的分层公开信息源注册表
+- [`ops/research-source-system.md`](ops/research-source-system.md)：选择性采集、观察面、成熟度和 Heartbeat 规则
+- [`research/source-system-assessment.md`](research/source-system-assessment.md)：现有机制评估与最小调整方案
 - [`research/research-questions.md`](research/research-questions.md)：Concrete Problem 工作地图
 - [`research/scholars.md`](research/scholars.md)：国内外重点学者地图
 - [`research/theory-map.md`](research/theory-map.md)：经典组织理论与 AI 压力测试

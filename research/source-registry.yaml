@@ -1,0 +1,195 @@
+version: "0.1"
+updated: "2026-12-19"
+purpose: >
+  分层维护可持续的信息源注册、观察面和问题匹配规则。该文件是研究对象的注册表，
+  不是待遍历的固定清单；每次 Heartbeat 只选择与当前 Evidence Gap 有增量关系的少数对象和观察面。
+
+governance:
+  owner: "research_runner"
+  protocol: "ops/research-source-system.md"
+  review_cadence: "quarterly"
+  registry_rule: "开放注册；seed_sources 只是初始样本，不构成封闭清单"
+  public_boundary: "只登记公开、可核验的来源；不得写入客户、内部项目或非公开资料"
+
+source_families:
+  - id: "model_agent_vendors"
+    label: "模型与智能体厂商"
+    default_priority: 2
+    question_tags: ["model_capability", "agent_architecture", "context", "tool_calling", "evaluation", "governance"]
+    source_types: ["official_docs", "engineering_blog", "release_notes", "roadmap", "case"]
+    seed_sources:
+      - id: "openai"
+        organization: "OpenAI"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://platform.openai.com/docs"
+      - id: "anthropic"
+        organization: "Anthropic"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://www.anthropic.com/engineering"
+      - id: "google_deepmind"
+        organization: "Google DeepMind"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://deepmind.google/discover/blog/"
+      - id: "meta_ai"
+        organization: "Meta AI"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://ai.meta.com/blog/"
+
+  - id: "open_foundations_and_communities"
+    label: "顶级开源基金会与技术社区"
+    default_priority: 1
+    question_tags: ["runtime", "observability", "cloud_native", "data_infrastructure", "policy", "security"]
+    source_types: ["project_docs", "roadmap", "rfc", "issue", "discussion", "pull_request", "release_notes", "conference"]
+    seed_sources:
+      - id: "apache_skywalking_ai_sessionizer"
+        organization: "Apache SkyWalking"
+        project: "AI Sessionizer"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://github.com/apache/skywalking-ai-sessionizer"
+        tracks: ["E1", "E4", "G4"]
+        question_tags: ["agent_observability", "conversation_assembly", "evaluation", "provenance", "long_lived_runtime"]
+        observation_surfaces:
+          - "project_docs"
+          - "repository_readme"
+          - "release_notes"
+          - "issues_discussions"
+          - "pull_requests"
+          - "conference_or_blog"
+      - id: "opentelemetry"
+        organization: "OpenTelemetry"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://opentelemetry.io/docs/"
+      - id: "kubernetes_ecosystem"
+        organization: "CNCF / Kubernetes"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://kubernetes.io/docs/"
+      - id: "apache_data_projects"
+        organization: "Apache Software Foundation"
+        project_group: "Arrow / Iceberg / Spark"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://projects.apache.org/"
+      - id: "policy_identity_projects"
+        organization: "Open Policy Agent / SPIFFE"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://www.openpolicyagent.org/"
+
+  - id: "compute_and_ai_infrastructure"
+    label: "算力与 AI 基础设施厂商"
+    default_priority: 2
+    question_tags: ["inference", "scheduling", "heterogeneous_compute", "gpu_governance", "distributed_runtime", "cost"]
+    source_types: ["official_docs", "release_notes", "design_doc", "benchmark", "conference"]
+    seed_sources:
+      - id: "nvidia_ai"
+        organization: "NVIDIA"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://developer.nvidia.com/"
+      - id: "amd_ai"
+        organization: "AMD"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://www.amd.com/en/developer.html"
+      - id: "vllm"
+        organization: "vLLM"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://docs.vllm.ai/"
+      - id: "sglang"
+        organization: "SGLang"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://docs.sglang.ai/"
+      - id: "kserve"
+        organization: "KServe"
+        status: "active"
+        cadence: "monthly"
+        canonical_url: "https://kserve.github.io/website/"
+
+  - id: "enterprise_cloud_and_engineering"
+    label: "企业云服务与工程实践"
+    default_priority: 2
+    question_tags: ["production_deployment", "multi_tenancy", "security", "observability", "cost", "integration"]
+    source_types: ["official_docs", "architecture_center", "case", "release_notes", "conference"]
+    seed_sources:
+      - id: "aws"
+        organization: "AWS"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://aws.amazon.com/architecture/"
+      - id: "microsoft_azure"
+        organization: "Microsoft Azure"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://learn.microsoft.com/azure/architecture/"
+      - id: "google_cloud"
+        organization: "Google Cloud"
+        status: "active"
+        cadence: "weekly"
+        canonical_url: "https://cloud.google.com/architecture"
+
+  - id: "frontier_engineering_communities"
+    label: "前沿工程研究与技术社区"
+    default_priority: 3
+    question_tags: ["mechanism", "evaluation", "agent_runtime", "security", "organizational_learning"]
+    source_types: ["paper", "conference", "engineering_blog", "community_discussion", "benchmark"]
+    seed_sources:
+      - id: "acm_sosp_osdi"
+        organization: "ACM / USENIX systems venues"
+        status: "candidate"
+        cadence: "quarterly"
+        canonical_url: "https://www.usenix.org/conferences"
+      - id: "mlsys"
+        organization: "MLSys"
+        status: "candidate"
+        cadence: "quarterly"
+        canonical_url: "https://mlsys.org/"
+
+observation_surfaces:
+  - id: "official_docs"
+    evidence_strength: "primary_implementation"
+    best_for: ["implemented_mechanism", "configuration", "boundary"]
+  - id: "roadmap"
+    evidence_strength: "planned"
+    best_for: ["direction", "unresolved_intent"]
+  - id: "rfc_or_design"
+    evidence_strength: "design_stage"
+    best_for: ["mechanism", "alternatives", "tradeoffs"]
+  - id: "issue_or_discussion"
+    evidence_strength: "community_signal"
+    best_for: ["failure", "demand", "counter_evidence", "open_question"]
+  - id: "pull_request"
+    evidence_strength: "implementation_change"
+    best_for: ["actual_change", "test", "reviewed_tradeoff"]
+  - id: "release_notes"
+    evidence_strength: "released_change"
+    best_for: ["versioned_capability", "maturity"]
+  - id: "conference_or_blog"
+    evidence_strength: "contextual"
+    best_for: ["motivation", "case", "engineering_context"]
+
+selection:
+  heartbeat:
+    max_source_objects: 3
+    max_surfaces_per_object: 3
+    required_match: "source question_tags or tracks must overlap the active gap"
+    prioritize: ["mechanism_relevance", "primary_evidence", "change_signal", "architecture_value", "counter_evidence", "access_cost"]
+    stop_when: "no_material_update or the active gap's stopping condition is met"
+  deduplication:
+    key: "canonical_url + version_or_commit + observed_change"
+    keep: "the smallest set of sources that changes the Finding"
+  maturity_labels:
+    - "implemented"
+    - "experimental"
+    - "planned"
+    - "claim_only"
+    - "unavailable"
+    - "contradictory"

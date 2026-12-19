@@ -1,5 +1,12 @@
 version: "0.4"
-updated: "2026-09-20"
+updated: "2026-12-19"
+
+source_system:
+  version: "0.1"
+  registry: "research/source-registry.yaml"
+  protocol: "ops/research-source-system.md"
+  mode: "selective-question-matched"
+  rule: "按当前 Evidence Gap 选择少数 source objects 与 observation surfaces，不遍历全部来源"
 
 runner:
   name: "Research Runner"

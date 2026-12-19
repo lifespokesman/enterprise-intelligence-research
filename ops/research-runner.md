@@ -114,6 +114,10 @@ Principle 只能由人工审核后升级。
 - Heartbeat 以 `RESEARCH_STATE.yaml` 的运行状态为准，并记录冲突；
 - Weekly Synthesis 负责决定是否消除冲突并更新正式 Problem / NOW。
 
+### 3.1 信息源选择
+
+Heartbeat 在读取上述文件后，按 [`ops/research-source-system.md`](research-source-system.md) 使用 [`research/source-registry.yaml`](../research/source-registry.yaml) 选择与当前 Evidence Gap 匹配的少数 source objects 和 observation surfaces。它不遍历全部来源，也不把 Roadmap、Issue、PR 或厂商主张直接写成已实现能力。
+
 ---
 
 ## 4. 每次 Heartbeat 只推进一个 Evidence Gap

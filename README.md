@@ -136,6 +136,9 @@ A useful distinction:
 ### Problem, theory, and papers
 
 - [`research/RESEARCH_LOOP.md`](research/RESEARCH_LOOP.md) — canonical problem-driven research loop
+- [`research/source-registry.yaml`](research/source-registry.yaml) — layered public source registry matched to research questions
+- [`ops/research-source-system.md`](ops/research-source-system.md) — selective source discovery, observation surfaces, maturity and heartbeat rules
+- [`research/source-system-assessment.md`](research/source-system-assessment.md) — assessment and minimum-change rationale
 - [`research/research-questions.md`](research/research-questions.md) — concrete problem map
 - [`research/theory-map.md`](research/theory-map.md) — classical organization theory and AI pressure tests
 - [`research/scholars.md`](research/scholars.md) — scholar map

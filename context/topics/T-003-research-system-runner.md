@@ -2,7 +2,7 @@
 topic_id: T-003
 title: Research System & Research Runner
 status: active
-updated: 2026-09-23
+updated: 2026-12-19
 keywords:
   - research loop
   - research runner
@@ -10,6 +10,9 @@ keywords:
   - hypothesis
   - weekly synthesis
   - git delivery
+  - source registry
+  - observation surface
+  - selective heartbeat
 related_topics:
   - T-001
   - T-002
@@ -34,6 +37,7 @@ related_hypotheses: []
 2. Strategic Thesis 如何满足 Theory / Product / Case / Counter Evidence 多域约束？
 3. Research Runner 如何自动工作又不越权修改正式认知？
 4. 如何让 Human / ChatGPT / Codex 的 Git 写入都回到同一个 main + PR 审核闭环？
+5. 如何在不遍历全部来源的情况下，按问题匹配原始资料并识别传统基础设施的 AI 化演进？
 
 ---
 
@@ -64,6 +68,7 @@ Real Problem
 - 必须保留 Alternative Hypothesis 与 Falsifiable Predictions；
 - GitHub `main` 是唯一正式状态；
 - 所有 AI 修改使用独立 branch + PR，不自动 merge。
+- 信息源通过 `research/source-registry.yaml` 注册，Heartbeat 按当前 Gap 选择 source object 与 observation surface；注册表不是封闭清单。
 
 ---
 
@@ -74,6 +79,7 @@ Real Problem
 - 无高价值增量时允许 `NO_MATERIAL_UPDATE`，不制造伪进展。
 - 不要求所有研究问题同时自动运行；当前 v0.4 仍是局部试运行。
 - Context Continuity Layer 加入后，研究系统本身不再承担所有跨会话恢复职责。
+- Source Registry 只负责来源发现、分类、调度和成熟度标注，不自动写入正式 Evidence / Hypothesis / Principle。
 
 ---
 
@@ -85,6 +91,8 @@ Real Problem
 - `NOW.md`
 - `RESEARCH_MAP.md`
 - `EVOLUTION.md`
+- `ops/research-source-system.md`
+- `research/source-registry.yaml`
 
 ---
 
@@ -94,6 +102,7 @@ Real Problem
 - 工程验证如何尽量使用公开、可运行、可审计的最小实现？
 - Weekly Synthesis 的更新节奏是否会造成正式状态与 Runner state 暂时分叉？
 - Context / Topic 层加入后，哪些旧 AI context 文档可以进一步瘦身？
+- 信息源注册、观察面选择与 Research Runner 的边界是否足够轻量，能否避免新的资料堆积？
 
 ---
 
@@ -102,9 +111,10 @@ Real Problem
 - 2026-09-18：Research Loop 升级为 v2.2，问题—假设包成为核心研究单位。
 - 2026-09-20：RP-002-02 的战略 Thesis 获得合成工程验证的条件性支持。
 - 2026-09-23：新增 Context Continuity Layer，跨会话恢复职责从“靠长上下文 / PROJECT_CONTEXT”转向 CURRENT + Topic + Checkpoint。
+- 2026-12-19：新增 Source Registry 与 Research Source System v0.1；以 Apache SkyWalking AI Sessionizer 验证按问题匹配、多观察面取证和成熟度区分。
 
 ---
 
 # Next
 
-> 继续验证 Research Runner v0.4 的研究深度，同时观察 Context Continuity Layer 是否能减少新会话对全仓扫描和长聊天历史的依赖。
+> 继续验证 Research Runner v0.4 的研究深度，并用 Source Registry 观察信息源调度是否减少全仓扫描、新闻堆积和对厂商单一视角的依赖。
